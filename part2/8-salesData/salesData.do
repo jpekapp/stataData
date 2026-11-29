@@ -21,7 +21,9 @@ label var deedbook "Deed Book"
 label var deedpage "Deed Page"
 label var salenotes "Sale Notes"
 
-save "$path/salesData.dta", replace
+rename saleprice price
+
+save "$path/8-salesData/salesData.dta", replace
 
 ** Commented out my drop ndup: We were dropping parcels that had been sold more than once.
 
