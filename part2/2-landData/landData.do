@@ -37,6 +37,6 @@ drop ndup objectid
 
 compress
 sort parcelidentifier
-save "$path/2-landData/dwellingData.dta", replace
+save "$path/2-landData/landData.dta", replace
 clear all
 global path "/Users/g21860132/Desktop/stataData/part2"

@@ -23,20 +23,22 @@ label var salenotes "Sale Notes"
 
 save "$path/salesData.dta", replace
 
-duplicates tag parcelidentifier, gen(ndup)
-tab ndup
+** Commented out my drop ndup: We were dropping parcels that had been sold more than once.
+
+*duplicates tag parcelidentifier, gen(ndup)
+*tab ndup
 * ndup = number of duplicates
 
 * Drop the duplicates
-drop if ndup > 0
+*drop if ndup > 0
 
-drop ndup
+*drop ndup
 * Run the report again...
-duplicates tag parcelidentifier, gen(ndup)
-tab ndup
+*duplicates tag parcelidentifier, gen(ndup)
+*tab ndup
 * No duplicates left.
 
-drop ndup
+*drop ndup
 
 * BEGIN: Lifted from Carrillo's Empirical Project Pt II PDF
 
