@@ -1,6 +1,12 @@
 clear all
 use "$path/8-salesData/salesData.dta"
 
+global out "$path/9-analysis/output"
+capture mkdir "$out"
+capture mkdir "$out/figures"
+capture mkdir "$out/tables"
+capture mkdir "$out/data"
+
 merge m:1 parcelidentifier using "$path/1-dwellingData/dwellingData.dta"
 tab _merge
 drop if _merge==2
@@ -92,13 +98,14 @@ tw (scat meanpindex yy if order==1) (scat medianpindex yy if order==1, msymbol(O
 *item5,6
 gen lprice = log(price)
 reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
+etable, keep(x1 x2 x3 x4 x5 x6 x7) export("$out/tables/regression.xlsx", replace)
 
 *item6: hedonic price index from the year coefficients
 label var meanpindex "Mean index"
 label var medianpindex "Median index"
 preserve
     keep if order==1
-    keep yy meanpindex medianpindex
+    keep yy meanp medianp meanpindex medianpindex
     gen coef = 0
     forvalues i = 1/`=_N' {
         local y = yy[`i']
@@ -112,4 +119,79 @@ preserve
     tw (connected hedindex yy) (connected meanpindex yy) (connected medianpindex yy), ///
         xtitle(Year) ytitle("Index (2000 = 100)") ///
         title("Fairfax County Home Price Indexes" "(2000 = 100)")
+		
+save "$out/data/index_series.dta", replace
+export delimited using "$out/data/index_series.csv", replace
 restore
+
+*test1 code
+describe zipcode
+tab zipcode if zipcode == 22182 | zipcode == 22152
+*end test1 code
+
+*test2 code
+*item7: returns by subsample
+gen s_all   = 1
+gen s_tw    = twnhome
+gen s_sf    = sgfam
+gen s_22182 = (zipcode == 22182)     // string zip: (zipcode == "22182")
+gen s_22152 = (zipcode == 22152)     // string zip: (zipcode == "22152")
+
+capture program drop hedreturns
+program define hedreturns
+    args sample label id
+    preserve
+        quietly keep if `sample'==1
+        quietly reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
+        by yy, sort: keep if _n==1
+        keep yy
+        gen coef = 0
+        forvalues i = 1/`=_N' {
+            local y = yy[`i']
+            if `y' != 2000 {
+                replace coef = _b[`y'.yy] in `i'
+            }
+        }
+        sort yy
+        gen index   = 100*exp(coef)
+        gen apprate = 100*(index - index[_n-1])/index[_n-1] if yy == yy[_n-1] + 1
+        gen sid = `id'
+        quietly sum apprate
+        matrix R = nullmat(R) \ (r(mean), r(sd))
+        save "$out/data/ret_`sample'.dta", replace
+    restore
+end
+
+matrix drop _all
+hedreturns s_all   "All homes"   1
+hedreturns s_tw    "Townhomes"   2
+hedreturns s_sf    "Detached"    3
+hedreturns s_22182 "Zip 22182"   4
+hedreturns s_22152 "Zip 22152"   5
+
+matrix colnames R = AvgReturn SdReturn
+matrix rownames R = All Townhomes Detached Zip22182 Zip22152
+matrix list R, format(%9.3f)
+
+putexcel set "$out/tables/returns_table.xlsx", replace
+putexcel A1 = matrix(R), names
+*end test2code
+
+*test3code
+preserve
+    clear
+    foreach s in s_all s_tw s_sf s_22182 s_22152 {
+        append using "$out/data/ret_`s'.dta"
+    }
+    tw (connected index yy if sid==1) (connected index yy if sid==2) ///
+       (connected index yy if sid==3) (connected index yy if sid==4) ///
+       (connected index yy if sid==5), xtitle(Year) ytitle("Hedonic index (2000 = 100)") ///
+       title("Hedonic Price Index by Subsample") ///
+       legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zip 22152"))
+    tw (connected apprate yy if sid==1) (connected apprate yy if sid==2) ///
+       (connected apprate yy if sid==3) (connected apprate yy if sid==4) ///
+       (connected apprate yy if sid==5), xtitle(Year) ytitle("Annual appreciation (%)") ///
+       title("Annual Appreciation Rate by Subsample") ///
+       legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zip 22152"))
+restore
+*end test3 code
