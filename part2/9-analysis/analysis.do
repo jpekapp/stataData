@@ -51,22 +51,15 @@ local lo = r(p1)
 local hi = r(p99)
 drop if abovegradelivingareatotalsqft > `hi'
 drop if abovegradelivingareatotalsqft < `lo'
+gen x1 = log(abovegradelivingareatotalsqft)
 
 quietly sum landsizeinsquarefeet, detail
 local hi2 = r(p99)
 drop if landsizeinsquarefeet > `hi2'
 drop if landsizeinsquarefeet == 0
+gen x2 = log(landsizeinsquarefeet)
 
 *item2
-sum abovegradelivingareatotalsqft if abovegradelivingareatotalsqft>0, detail
-drop if abovegradelivingareatotalsqft > r(p99)
-drop if abovegradelivingareatotalsqft < r(p1)
-gen x1 = log(abovegradelivingareatotalsqft)
-
-sum landsizeinsquarefeet, detail
-drop if landsizeinsquarefeet > r(p99)
-drop if landsizeinsquarefeet == 0
-gen x2 = log(landsizeinsquarefeet)
 
 gen x3 = bedroomcount
 gen x4 = fullbathcount
@@ -93,9 +86,30 @@ global meany2000 = r(mean)
 global mediany2000 = r(p50)
 gen meanpindex = 100*meanp/$meany2000
 gen medianpindex = 100*medianp/$mediany2000
-tw (scat meanpindex yy if order==1) (scatmedianpindex yy if order==1, msymbol(Oh)), ///
-	xtitle(Year) ytitle(Index) title("Fairfax County: Mean and Median Home Sale Prices (Index Year 2000 = 100)")
+tw (scat meanpindex yy if order==1) (scat medianpindex yy if order==1, msymbol(Oh)), ///
+	xtitle(Year) ytitle(Index) title("Fairfax County: Mean and Median Home Sale Prices" "(Index Year 2000 = 100)")
 	
 *item5,6
 gen lprice = log(price)
 reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
+
+*item6: hedonic price index from the year coefficients
+label var meanpindex "Mean index"
+label var medianpindex "Median index"
+preserve
+    keep if order==1
+    keep yy meanpindex medianpindex
+    gen coef = 0
+    forvalues i = 1/`=_N' {
+        local y = yy[`i']
+        if `y' != 2000 {
+            replace coef = _b[`y'.yy] in `i'
+        }
+    }
+    gen hedindex = 100*exp(coef)
+    label var hedindex "Hedonic index"
+    sort yy
+    tw (connected hedindex yy) (connected meanpindex yy) (connected medianpindex yy), ///
+        xtitle(Year) ytitle("Index (2000 = 100)") ///
+        title("Fairfax County Home Price Indexes" "(2000 = 100)")
+restore

@@ -46,17 +46,9 @@ save "$path/8-salesData/salesData.dta", replace
 
 ** LET ' S FIND THE DATE OF SALE
 
-gen yy=substr(saledate ,1 ,4)
-gen mm=substr(saledate ,6 ,2)
-gen dd=substr(saledate ,9 ,2)
-
-gen date_text =yy+"/"+mm+"/"+dd
-
-gen t=date(date_text,"YMD")
+gen t = date(word(saledate,1), "MDY")
 format t %td
-
-* WE DO NOT NEED THESE V AR I AB LE S ANYMORE :
-drop yy mm dd date_text saledate
+drop saledate
 
 gen yy=year(t)
 gen mm=month(t)
