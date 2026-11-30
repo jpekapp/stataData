@@ -1,0 +1,1335 @@
+----------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/g21860132/Desktop/stataData/part2/9-analysis/output/analysis_l
+> og.txt
+  log type:  text
+ opened on:  29 Nov 2026, 19:59:29
+
+. 
+. merge m:1 parcelidentifier using "$path/1-dwellingData/dwellingData.dta"
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        37,634
+        from master                    30,190  (_merge==1)
+        from using                      7,444  (_merge==2)
+
+    Matched                           964,319  (_merge==3)
+    -----------------------------------------
+
+. tab _merge
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+        Master only (1) |     30,190        3.01        3.01
+         Using only (2) |      7,444        0.74        3.76
+            Matched (3) |    964,319       96.24      100.00
+------------------------+-----------------------------------
+                  Total |  1,001,953      100.00
+
+. drop if _merge==2
+(7,444 observations deleted)
+
+. drop _merge
+
+. 
+. merge m:1 parcelidentifier using "$path/2-landData/landData.dta"
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        27,407
+        from master                     5,602  (_merge==1)
+        from using                     21,805  (_merge==2)
+
+    Matched                           988,907  (_merge==3)
+    -----------------------------------------
+
+. tab _merge
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+        Master only (1) |      5,602        0.55        0.55
+         Using only (2) |     21,805        2.15        2.70
+            Matched (3) |    988,907       97.30      100.00
+------------------------+-----------------------------------
+                  Total |  1,016,314      100.00
+
+. drop if _merge==2
+(21,805 observations deleted)
+
+. drop _merge
+
+. 
+. merge m:1 parcelidentifier using "$path/3-parcelData/parcelData.dta"
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        25,391
+        from master                     1,575  (_merge==1)
+        from using                     23,816  (_merge==2)
+
+    Matched                           992,934  (_merge==3)
+    -----------------------------------------
+
+. tab _merge
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+        Master only (1) |      1,575        0.15        0.15
+         Using only (2) |     23,816        2.34        2.49
+            Matched (3) |    992,934       97.51      100.00
+------------------------+-----------------------------------
+                  Total |  1,018,325      100.00
+
+. drop if _merge==2
+(23,816 observations deleted)
+
+. drop _merge
+
+. 
+. merge m:1 parcelidentifier using "$path/5-assessedValues/assessedValues.dta"
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        23,837
+        from master                        46  (_merge==1)
+        from using                     23,791  (_merge==2)
+
+    Matched                           994,463  (_merge==3)
+    -----------------------------------------
+
+. tab _merge
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+        Master only (1) |         46        0.00        0.00
+         Using only (2) |     23,791        2.34        2.34
+            Matched (3) |    994,463       97.66      100.00
+------------------------+-----------------------------------
+                  Total |  1,018,300      100.00
+
+. drop if _merge==2
+(23,791 observations deleted)
+
+. drop _merge
+
+. 
+. merge m:1 parcelidentifier using "$path/7-addressPoints/addressPoints.dta"
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        20,290
+        from master                     9,023  (_merge==1)
+        from using                     11,267  (_merge==2)
+
+    Matched                           985,486  (_merge==3)
+    -----------------------------------------
+
+. tab _merge
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+        Master only (1) |      9,023        0.90        0.90
+         Using only (2) |     11,267        1.12        2.02
+            Matched (3) |    985,486       97.98      100.00
+------------------------+-----------------------------------
+                  Total |  1,005,776      100.00
+
+. drop if _merge==2
+(11,267 observations deleted)
+
+. drop _merge
+
+. 
+. *Keep only sfh and twnhouses
+. tab landusetypedescription
+
+              Land Use Type Description |      Freq.     Percent        Cum.
+----------------------------------------+-----------------------------------
+  Apartment, NEC including cooperatives |          2        0.00        0.00
+                Apparel and accessories |         21        0.00        0.00
+                           Auto parking |         70        0.01        0.01
+Building Materials,Hardware, Farm Equip |         28        0.00        0.01
+  Bus,Terminals,maintenance,Special ROW |          6        0.00        0.01
+                COMMUNITY SWIMMING POOL |          7        0.00        0.01
+                      Carry-out Kitchen |         34        0.00        0.02
+                 Carry-out with seating |        170        0.02        0.03
+                             Cemeteries |          7        0.00        0.03
+                   Churches, Synagogues |        252        0.03        0.06
+Civil,social,Fraternal, Prof & Bus As.. |          7        0.00        0.06
+         Cluster Office (< = 4 stories) |        372        0.04        0.10
+                   College,Universities |          2        0.00        0.10
+         Combination of Structure types |          8        0.00        0.10
+              Comm Use in Res Condo Dev |        122        0.01        0.11
+                       Community Center |        118        0.01        0.12
+                           Condo Center |        182        0.02        0.14
+Condo Retail (in office/Indust complex) |         48        0.00        0.15
+           Condo office (= > 5 stories) |        267        0.03        0.17
+Condominium Boat Slips -private for s.. |        523        0.05        0.23
+    Condominium Medical (< = 4 stories) |        346        0.03        0.26
+     Condominium Office (< = 4 stories) |      6,444        0.65        0.91
+                  Conservation Easement |          8        0.00        0.91
+      Contract Construction (not in IP) |         12        0.00        0.91
+Contract Construction (notinIP/in con.. |          2        0.00        0.91
+                   Convenience grocery  |        140        0.01        0.93
+Converted Residential office(exdwelli.. |        358        0.04        0.96
+                       Department Store |         10        0.00        0.96
+                         Discount Store |         28        0.00        0.97
+                            Drug stores |         86        0.01        0.97
+  Duplex, either vertical or horizontal |      7,660        0.77        1.75
+Durable Manufacturing (not in Ind Park) |         55        0.01        1.75
+Electric,transmission ROW,plants,subs.. |         16        0.00        1.75
+ Finance,insurance,real estate services |        198        0.02        1.77
+                 Fire & Rescue Stations |         15        0.00        1.77
+         Forestry Activities & services |          3        0.00        1.78
+           Furniture, house furnishings |         42        0.00        1.78
+Garage,barn,outhouse,shed adj prcl unit |        158        0.02        1.80
+  Garden Apartments rental ( =<4 story) |        303        0.03        1.83
+    Garden Style condominium (=<4story) |     99,074        9.98       11.80
+   Gas,pipeline ROW,plants,storage,etc. |          8        0.00       11.80
+                     Gasoline Sale Only |        157        0.02       11.82
+            Gasoline Sales and Car Wash |        107        0.01       11.83
+           Gasoline and Service Station |        462        0.05       11.88
+General med/hi rise off (= > 5 stories) |        304        0.03       11.91
+              Golf Courses (commercial) |         11        0.00       11.91
+        Golf Courses (government-owned) |         17        0.00       11.91
+                 Golf Courses (private) |         12        0.00       11.91
+   Gov owned med/hi rise(= > 5 stories) |          3        0.00       11.91
+Government leased low rise(<= 4 stori.. |         14        0.00       11.91
+Government owned low rise(< = 4 stori.. |         10        0.00       11.92
+  High rise apartments condo(=>9  comm) |     19,469        1.96       13.88
+High rise apartments condo(=>9 no comm) |     11,109        1.12       14.99
+ High rise apartments rental(=>9  comm) |          6        0.00       15.00
+High rise apartments rental(=>9 no co.. |          8        0.00       15.00
+     Horticulture Activities & services |         20        0.00       15.00
+           Hospital & Health Facilities |          4        0.00       15.00
+     Hotel with restaurant & other comm |         31        0.00       15.00
+  Hotel without restaurant & other comm |        121        0.01       15.01
+  Improved Land w dilapidated structure |        324        0.03       15.05
+              Industrial conglomeration |         16        0.00       15.05
+                               Libaries |          2        0.00       15.05
+         Low Rise Office(< = 4 stories) |      1,657        0.17       15.22
+  Med/dental med/hi rise(= > 5 stories) |          8        0.00       15.22
+         Medical office (= > 5 stories) |        339        0.03       15.25
+Medical/dental low rise (< = 4 stories) |        163        0.02       15.27
+Medium rise apartments condo(5to8 stry) |      5,526        0.56       15.82
+Medium rise apartments rental(5to8 st.. |         55        0.01       15.83
+            Mini-Warehouses (not in IP) |        189        0.02       15.85
+          Mobile homes in park or court |         10        0.00       15.85
+     Motel with restaurant & other comm |         28        0.00       15.85
+  Motel without restaurant & other comm |         89        0.01       15.86
+          Motor frieight transportation |          3        0.00       15.86
+        Motor vehicle repair separately |        140        0.01       15.87
+     Motor vehicle sales (new and used) |         46        0.00       15.88
+   Multiplex in condominium development |     39,171        3.94       19.82
+     Multiplex in ownership development |          5        0.00       19.82
+                    Neighborhood Center |        221        0.02       19.85
+Nondurable Manufacturing(in clust/not.. |          3        0.00       19.85
+    Nondurable Manufacturing(not in IP) |         31        0.00       19.85
+                       Nursery Schools  |        263        0.03       19.88
+                          Nursing homes |         67        0.01       19.88
+                            Office Park |          4        0.00       19.88
+         Other Educational Services NEC |         21        0.00       19.89
+                   Other Industrial NEC |        134        0.01       19.90
+Other Retail NEC(not in shopping cent.. |        369        0.04       19.94
+Other automotive,marine,aircraft and .. |        170        0.02       19.95
+   Other consumer/business services NEC |         50        0.01       19.96
+Other food NEC (include fruit,meat,fi.. |         22        0.00       19.96
+Other group quarters NEC (not Military) |          4        0.00       19.96
+                       Other office NEC |         90        0.01       19.97
+                       Other public NEC |         56        0.01       19.98
+              Other repair services NEC |          2        0.00       19.98
+                  Other residential NEC |         27        0.00       19.98
+               Other resources uses NEC |          4        0.00       19.98
+   Permanent Conservation area,wildlife |          8        0.00       19.98
+                   Permanent Exhibition |          3        0.00       19.98
+Personal services (laundry,photo,beau.. |         56        0.01       19.99
+       Pipeline ROW and NEC (petroleum) |          7        0.00       19.99
+                Planned industrial park |         18        0.00       19.99
+                        Police Stations |          2        0.00       19.99
+                           Post Offices |         16        0.00       19.99
+                  Printing & Publishing |          1        0.00       19.99
+                        Private Schools |         87        0.01       20.00
+Private open space(not planned develop) |         11        0.00       20.00
+Private open space(planned development) |        125        0.01       20.01
+                     Promotional Center |         18        0.00       20.02
+ Public Assembly, Both Indoor & Outdoor |          1        0.00       20.02
+                         Public Schools |         14        0.00       20.02
+                     Radio & Television |         18        0.00       20.02
+ Rail rapid transit,ROW,terminals,maint |          6        0.00       20.02
+     Railroad,ROW,terminals,maintenance |          5        0.00       20.02
+Recreation Fac, Parks (private)-outdoor |         14        0.00       20.02
+   Recreation Fac,Parks (govt) - indoor |          3        0.00       20.02
+ Recreation Fac,Parks (private)-outdoor |         13        0.00       20.02
+ Recreation Fac,Parks (public) - indoor |         33        0.00       20.03
+   Recreation Fac,Parks(govt) - outdoor |        166        0.02       20.04
+   Recreation Fac,Parks(public)-outdoor |          8        0.00       20.04
+                        Regional Center |          6        0.00       20.04
+                     Religious quarters |          1        0.00       20.04
+ Research & Testing(not in IP/in condo) |         36        0.00       20.05
+Research & Testing(not in IP/not in o.. |         50        0.01       20.05
+                Restaurant with alcohol |        233        0.02       20.08
+             Restaurant without alcohol |        107        0.01       20.09
+          Retirement homes & orphanages |         33        0.00       20.09
+                Sand & Gravel Quarrying |         19        0.00       20.09
+       Service Station out of operation |         10        0.00       20.09
+                      Sewage,plants,etc |         16        0.00       20.10
+   Single-family residences inf com/ind |        350        0.04       20.13
+            Single-family structure NEC |         75        0.01       20.14
+               Single-family, Detached  |    493,418       49.69       69.83
+Single-family, Semidetached,garden co.. |        644        0.06       69.90
+Solid waste disposal(refuse,garbage e.. |          6        0.00       69.90
+                       Specialty Center |        322        0.03       69.93
+                 Street and highway ROW |         18        0.00       69.93
+                  Super Regional Center |         17        0.00       69.93
+                            Supermarket |         43        0.00       69.94
+   Supermarket plus general merchandise |          1        0.00       69.94
+                  Telephone & Telegraph |          3        0.00       69.94
+                            Town Center |          4        0.00       69.94
+   Townhouse in condominium development |     10,753        1.08       71.02
+     Townhouse in ownership development |    276,172       27.81       98.83
+        Townhouse in rental development |         56        0.01       98.84
+             Townhouse or Multiplex NEC |         36        0.00       98.84
+   Two or more Single-family, detached  |        480        0.05       98.89
+                         Two-family NEC |         52        0.01       98.90
+                            Vacant Land |      7,990        0.80       99.70
+                   Veterinary hospitals |         62        0.01       99.71
+                            Water areas |          3        0.00       99.71
+ Water,pipeline ROW,plants,storage,etc. |          8        0.00       99.71
+          Welfare & Charitable services |          8        0.00       99.71
+Wholesale,warehousing & stg (not in IP) |      1,103        0.11       99.82
+Whsle,wrhsing & stg (not in IP/in con.. |      1,779        0.18      100.00
+----------------------------------------+-----------------------------------
+                                  Total |    992,933      100.00
+
+. 
+. gen sgfam   = strtrim(landusetypedescription) == "Single-family, Detached"
+
+. gen twnhome = strtrim(landusetypedescription) == "Townhouse in ownership develop
+> ment" | ///
+>               strtrim(landusetypedescription) == "Townhouse in condominium devel
+> opment"
+
+. tab sgfam twnhome
+
+           |        twnhome
+     sgfam |         0          1 |     Total
+-----------+----------------------+----------
+         0 |   214,166    286,925 |   501,091 
+         1 |   493,418          0 |   493,418 
+-----------+----------------------+----------
+     Total |   707,584    286,925 |   994,509 
+
+. keep if sgfam==1 | twnhome==1
+(214,166 observations deleted)
+
+. count
+  780,343
+
+. 
+. *trim outliers, top 1% and bottom 1%
+. levelsof yy, local(years)
+1967 1968 1969 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979 1980 1981 1982 19
+> 83 1984 1985 1986 1987 1988 1989 1990 1991 1992 1993 1994 1995 1996 1997 1998 19
+> 99 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 20
+> 15 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026
+
+. foreach y of local years {
+  2.     quietly sum price if yy==`y', detail
+  3.     local p1  = r(p1)
+  4.     local p99 = r(p99)
+  5.     drop if price < `p1'  & yy==`y'
+  6.     drop if price > `p99' & yy==`y'
+  7. }
+(26 observations deleted)
+(22 observations deleted)
+(29 observations deleted)
+(29 observations deleted)
+(30 observations deleted)
+(30 observations deleted)
+(25 observations deleted)
+(27 observations deleted)
+(39 observations deleted)
+(38 observations deleted)
+(45 observations deleted)
+(45 observations deleted)
+(45 observations deleted)
+(45 observations deleted)
+(39 observations deleted)
+(39 observations deleted)
+(45 observations deleted)
+(45 observations deleted)
+(53 observations deleted)
+(57 observations deleted)
+(72 observations deleted)
+(73 observations deleted)
+(89 observations deleted)
+(90 observations deleted)
+(91 observations deleted)
+(91 observations deleted)
+(72 observations deleted)
+(72 observations deleted)
+(61 observations deleted)
+(61 observations deleted)
+(54 observations deleted)
+(54 observations deleted)
+(96 observations deleted)
+(92 observations deleted)
+(112 observations deleted)
+(114 observations deleted)
+(141 observations deleted)
+(135 observations deleted)
+(174 observations deleted)
+(174 observations deleted)
+(162 observations deleted)
+(168 observations deleted)
+(172 observations deleted)
+(173 observations deleted)
+(148 observations deleted)
+(147 observations deleted)
+(118 observations deleted)
+(119 observations deleted)
+(121 observations deleted)
+(129 observations deleted)
+(154 observations deleted)
+(153 observations deleted)
+(160 observations deleted)
+(166 observations deleted)
+(170 observations deleted)
+(171 observations deleted)
+(144 observations deleted)
+(144 observations deleted)
+(152 observations deleted)
+(152 observations deleted)
+(162 observations deleted)
+(162 observations deleted)
+(204 observations deleted)
+(205 observations deleted)
+(221 observations deleted)
+(223 observations deleted)
+(216 observations deleted)
+(218 observations deleted)
+(212 observations deleted)
+(212 observations deleted)
+(219 observations deleted)
+(218 observations deleted)
+(232 observations deleted)
+(233 observations deleted)
+(270 observations deleted)
+(238 observations deleted)
+(229 observations deleted)
+(237 observations deleted)
+(159 observations deleted)
+(160 observations deleted)
+(142 observations deleted)
+(136 observations deleted)
+(165 observations deleted)
+(171 observations deleted)
+(163 observations deleted)
+(163 observations deleted)
+(132 observations deleted)
+(141 observations deleted)
+(126 observations deleted)
+(125 observations deleted)
+(130 observations deleted)
+(133 observations deleted)
+(140 observations deleted)
+(142 observations deleted)
+(125 observations deleted)
+(128 observations deleted)
+(136 observations deleted)
+(139 observations deleted)
+(146 observations deleted)
+(144 observations deleted)
+(142 observations deleted)
+(149 observations deleted)
+(145 observations deleted)
+(145 observations deleted)
+(146 observations deleted)
+(150 observations deleted)
+(156 observations deleted)
+(156 observations deleted)
+(177 observations deleted)
+(174 observations deleted)
+(134 observations deleted)
+(134 observations deleted)
+(103 observations deleted)
+(103 observations deleted)
+(105 observations deleted)
+(105 observations deleted)
+(101 observations deleted)
+(103 observations deleted)
+(87 observations deleted)
+(84 observations deleted)
+
+. 
+. quietly sum abovegradelivingareatotalsqft if abovegradelivingareatotalsqft>0, de
+> tail
+
+. local lo = r(p1)
+
+. local hi = r(p99)
+
+. drop if abovegradelivingareatotalsqft > `hi'
+(7,817 observations deleted)
+
+. drop if abovegradelivingareatotalsqft < `lo'
+(7,128 observations deleted)
+
+. gen x1 = log(abovegradelivingareatotalsqft)
+
+. 
+. quietly sum landsizeinsquarefeet, detail
+
+. local hi2 = r(p99)
+
+. drop if landsizeinsquarefeet > `hi2'
+(6,063 observations deleted)
+
+. drop if landsizeinsquarefeet == 0
+(9,965 observations deleted)
+
+. gen x2 = log(landsizeinsquarefeet)
+
+. 
+. *item2
+. 
+. gen x3 = bedroomcount
+(7,805 missing values generated)
+
+. gen x4 = fullbathcount
+(51 missing values generated)
+
+. 
+. gen age = max(0, yy - yearbuilt)
+
+. gen x5 = age
+
+. gen x6 = x5*x5
+
+. 
+. gen x7 = sgfam
+
+. 
+. *item3
+. table yy, statistic(mean price) statistic(median price)
+
+------------------------------
+        |      Mean     Median
+--------+---------------------
+yy      |                     
+  1967  |   32484.9      31615
+  1968  |  34385.42    33737.5
+  1969  |  38337.37      37895
+  1970  |   40165.5      39750
+  1971  |  43078.64      42500
+  1972  |     46315      45770
+  1973  |  54482.28      53000
+  1974  |  61603.61      60000
+  1975  |  66082.02      64600
+  1976  |  69463.98      68000
+  1977  |  75245.17      72454
+  1978  |  83439.45      79500
+  1979  |   94642.3      89000
+  1980  |  105848.3      99295
+  1981  |  116429.4     110500
+  1982  |  117074.3     112685
+  1983  |  120044.2     113525
+  1984  |  125493.6     118825
+  1985  |  132013.6     123000
+  1986  |  145154.3     134000
+  1987  |  169829.7     153000
+  1988  |  198842.3     177000
+  1989  |  222851.7     195550
+  1990  |  222018.2     192000
+  1991  |    214287     190000
+  1992  |  214317.3     190000
+  1993  |  218668.4     194200
+  1994  |  225039.4     198500
+  1995  |  224542.1     195000
+  1996  |  227229.4     199500
+  1997  |  232479.1   201542.5
+  1998  |  237387.9     206000
+  1999  |  249657.8     215000
+  2000  |  276407.2     235000
+  2001  |  313464.2     269500
+  2002  |  357820.9     315000
+  2003  |  397874.8     354077
+  2004  |  499926.8     432000
+  2005  |  592778.4     538888
+  2006  |  596280.4     530000
+  2007  |  567927.9     500000
+  2008  |  444357.4     390000
+  2009  |  435884.4     385000
+  2010  |    477776     425000
+  2011  |  496280.9     439425
+  2012  |  515477.5     460000
+  2013  |  559865.3     500000
+  2014  |  581229.7     515000
+  2015  |    584271     525000
+  2016  |  592068.2     530000
+  2017  |  614875.8     550000
+  2018  |  630845.1     571000
+  2019  |    663198     595000
+  2020  |    711638     640000
+  2021  |  780243.3     695000
+  2022  |  845585.1     749900
+  2023  |  884050.2     770000
+  2024  |  945967.3     825000
+  2025  |  957408.5     830000
+  2026  |  985142.3     850000
+  Total |  390134.1   306260.5
+------------------------------
+
+. egen meanp = mean(price), by(yy)
+
+. egen medianp = median(price), by(yy)
+
+. label var meanp "Mean"
+
+. label var medianp "Median"
+
+. by yy, sort: gen order = _n
+
+. tw (scat meanp yy if order==1) (scat medianp yy if order==1, msymbol(Oh)), ///
+>         xtitle(Year) ytitle(USD $) title(Fairfax County: Mean and Median Home Sa
+> le Prices)
+
+.         graph export "$out/figures/fig1_mean_median_price.png", width(2000) repl
+> ace     
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/figures/fig1_mean
+    > _median_price.png saved as PNG format
+
+.         
+. *item4
+. sum price if yy==2000, detail
+
+                         Sale Price
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%       102000          89000
+ 5%       123000          89000
+10%       140000          89000       Obs              20,547
+25%       175000          89400       Sum of wgt.      20,547
+
+50%       235000                      Mean           276407.2
+                        Largest       Std. dev.      146633.1
+75%       330740         980000
+90%       470000         982996       Variance       2.15e+10
+95%       587000         985000       Skewness       1.671946
+99%       808117         989000       Kurtosis       6.200084
+
+. global meany2000 = r(mean)
+
+. global mediany2000 = r(p50)
+
+. gen meanpindex = 100*meanp/$meany2000
+
+. gen medianpindex = 100*medianp/$mediany2000
+
+. tw (scat meanpindex yy if order==1) (scat medianpindex yy if order==1, msymbol(O
+> h)), ///
+>         xtitle(Year) ytitle(Index) title("Fairfax County: Mean and Median Home S
+> ale Prices" "(Index Year 2000 = 100)")
+
+.         graph export "$out/figures/fig2_mean_median_index.png", width(2000) repl
+> ace
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/figures/fig2_mean
+    > _median_index.png saved as PNG format
+
+.         
+. *item5,6
+. gen lprice = log(price)
+
+. reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
+
+Linear regression                               Number of obs     =    726,213
+                                                F(66, 726146)     >   99999.00
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.8980
+                                                Root MSE          =     .26598
+
+------------------------------------------------------------------------------
+             |               Robust
+      lprice | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+          yy |
+       1967  |  -2.217667   .0070104  -316.34   0.000    -2.231407   -2.203927
+       1968  |  -2.159833   .0070463  -306.52   0.000    -2.173643   -2.146023
+       1969  |  -2.053233   .0066991  -306.49   0.000    -2.066363   -2.040103
+       1970  |  -1.998014   .0070487  -283.46   0.000    -2.011829   -1.984199
+       1971  |   -1.90991   .0053983  -353.80   0.000     -1.92049    -1.89933
+       1972  |   -1.82435   .0055864  -326.57   0.000    -1.835299   -1.813401
+       1973  |  -1.641091   .0051724  -317.28   0.000    -1.651228   -1.630953
+       1974  |  -1.518873   .0053833  -282.14   0.000    -1.529425   -1.508322
+       1975  |  -1.457135   .0051382  -283.59   0.000    -1.467206   -1.447065
+       1976  |  -1.418577   .0051733  -274.21   0.000    -1.428717   -1.408438
+       1977  |  -1.327465   .0041621  -318.94   0.000    -1.335623   -1.319308
+       1978  |  -1.218035   .0036912  -329.98   0.000    -1.225269     -1.2108
+       1979  |  -1.091143   .0037146  -293.75   0.000    -1.098423   -1.083862
+       1980  |  -.9868554   .0044744  -220.55   0.000    -.9956251   -.9780857
+       1981  |  -.8836006   .0044928  -196.67   0.000    -.8924064   -.8747948
+       1982  |  -.8775425   .0049733  -176.45   0.000      -.88729   -.8677951
+       1983  |  -.8435011   .0037739  -223.51   0.000    -.8508978   -.8361045
+       1984  |  -.7964295   .0035552  -224.02   0.000    -.8033976   -.7894614
+       1985  |  -.7273942   .0031807  -228.69   0.000    -.7336282   -.7211601
+       1986  |  -.6209336   .0028693  -216.41   0.000    -.6265574   -.6153099
+       1987  |  -.4736645   .0027823  -170.24   0.000    -.4791178   -.4682112
+       1988  |  -.3138797   .0027521  -114.05   0.000    -.3192737   -.3084858
+       1989  |   -.196706   .0028318   -69.46   0.000    -.2022562   -.1911557
+       1990  |  -.1965148   .0029941   -65.63   0.000    -.2023833   -.1906464
+       1991  |  -.2369161   .0029638   -79.94   0.000     -.242725   -.2311072
+       1992  |   -.249721   .0029575   -84.44   0.000    -.2555176   -.2439244
+       1993  |  -.2372467   .0029109   -81.50   0.000    -.2429519   -.2315414
+       1994  |  -.2161199   .0028604   -75.56   0.000    -.2217263   -.2105136
+       1995  |  -.2228125   .0030488   -73.08   0.000    -.2287881   -.2168368
+       1996  |  -.2128533   .0029367   -72.48   0.000    -.2186092   -.2070974
+       1997  |  -.2022886   .0029662   -68.20   0.000    -.2081022    -.196475
+       1998  |  -.1726751   .0028196   -61.24   0.000    -.1782014   -.1671487
+       1999  |  -.1081474   .0027971   -38.66   0.000    -.1136297   -.1026651
+       2001  |   .1444846   .0027913    51.76   0.000     .1390137    .1499554
+       2002  |   .2853897   .0026801   106.48   0.000     .2801368    .2906426
+       2003  |   .4132088   .0025446   162.39   0.000     .4082215    .4181962
+       2004  |   .6223474   .0026213   237.42   0.000     .6172098    .6274851
+       2005  |   .8244106   .0025227   326.79   0.000     .8194661    .8293551
+       2006  |   .8315628    .002654   313.33   0.000     .8263612    .8367645
+       2007  |   .7679455   .0028486   269.59   0.000     .7623623    .7735286
+       2008  |   .5490273   .0030931   177.50   0.000      .542965    .5550897
+       2009  |   .5028977   .0033443   150.38   0.000     .4963431    .5094524
+       2010  |   .5837164   .0033054   176.59   0.000     .5772379     .590195
+       2011  |   .6185744   .0033262   185.97   0.000     .6120552    .6250935
+       2012  |   .6601573   .0032507   203.08   0.000     .6537861    .6665286
+       2013  |   .7496191   .0030702   244.16   0.000     .7436015    .7556366
+       2014  |   .7868719   .0031645   248.66   0.000     .7806697    .7930741
+       2015  |   .8009328    .002998   267.15   0.000     .7950567    .8068089
+       2016  |   .8156024   .0029952   272.31   0.000      .809732    .8214728
+       2017  |    .845349   .0029665   284.97   0.000     .8395348    .8511633
+       2018  |   .8837091   .0029429   300.29   0.000     .8779411     .889477
+       2019  |   .9259266   .0030223   306.37   0.000      .920003    .9318501
+       2020  |   .9949216   .0029179   340.97   0.000     .9892025    1.000641
+       2021  |   1.096835   .0029659   369.82   0.000     1.091022    1.102648
+       2022  |   1.173134   .0031553   371.80   0.000      1.16695    1.179318
+       2023  |    1.21156   .0035565   340.66   0.000     1.204589     1.21853
+       2024  |   1.276018   .0033773   377.82   0.000     1.269399    1.282638
+       2025  |   1.305465   .0032354   403.50   0.000     1.299124    1.311807
+       2026  |   1.334602   .0032912   405.50   0.000     1.328151    1.341052
+             |
+          x1 |   .4134413   .0015643   264.29   0.000     .4103753    .4165074
+          x2 |   .1085731   .0010215   106.28   0.000     .1065709    .1105753
+          x3 |  -.0013372   .0006232    -2.15   0.032    -.0025586   -.0001157
+          x4 |   .0274864   .0006015    45.70   0.000     .0263075    .0286653
+          x5 |  -.0041942   .0000509   -82.44   0.000    -.0042939   -.0040945
+          x6 |   .0000104   4.59e-07    22.68   0.000     9.52e-06    .0000113
+          x7 |   .0375661   .0018531    20.27   0.000     .0339341     .041198
+       _cons |   8.350658   .0113768   734.01   0.000      8.32836    8.372957
+------------------------------------------------------------------------------
+
+. etable, keep(x1 x2 x3 x4 x5 x6 x7) export("$out/tables/regression.xlsx", replace
+> )
+
+------------------------------
+                        lprice
+------------------------------
+x1                       0.413
+                       (0.002)
+x2                       0.109
+                       (0.001)
+x3                      -0.001
+                       (0.001)
+x4                       0.027
+                       (0.001)
+x5                      -0.004
+                       (0.000)
+x6                       0.000
+                       (0.000)
+x7                       0.038
+                       (0.002)
+Number of observations  726213
+------------------------------
+(collection ETable exported to file
+ /Users/g21860132/Desktop/stataData/part2/9-analysis/output/tables/regression.xl
+ > sx)
+
+. 
+. *item6: hedonic price index from the year coefficients
+. label var meanpindex "Mean index"
+
+. label var medianpindex "Median index"
+
+. preserve
+
+.     keep if order==1
+(733,960 observations deleted)
+
+.     keep yy meanp medianp meanpindex medianpindex
+
+.     gen coef = 0
+
+.     forvalues i = 1/`=_N' {
+  2.         local y = yy[`i']
+  3.         if `y' != 2000 {
+  4.             replace coef = _b[`y'.yy] in `i'
+  5.         }
+  6.     }
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+
+.     gen hedindex = 100*exp(coef)
+
+.     label var hedindex "Hedonic index"
+
+.     sort yy
+
+.     tw (connected hedindex yy) (connected meanpindex yy) (connected medianpindex
+>  yy), ///
+>         xtitle(Year) ytitle("Index (2000 = 100)") ///
+>         title("Fairfax County Home Price Indexes" "(2000 = 100)")
+
+.                 graph export "$out/figures/fig3_index_comparison.png", width(200
+> 0) replace
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/figures/fig3_inde
+    > x_comparison.png saved as PNG format
+
+.                 
+. save "$out/data/index_series.dta", replace
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/index_series
+    > .dta saved
+
+. export delimited using "$out/data/index_series.csv", replace
+file /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/index_series.
+> csv saved
+
+. restore
+
+. 
+. *test1 code
+. describe zipcode
+
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------
+zipcode         int     %8.0g                 ZIP Code
+
+. tab zipcode if zipcode == 22182 | zipcode == 22152
+
+   ZIP Code |      Freq.     Percent        Cum.
+------------+-----------------------------------
+      22152 |     24,030       54.63       54.63
+      22182 |     19,957       45.37      100.00
+------------+-----------------------------------
+      Total |     43,987      100.00
+
+. *end test1 code
+. 
+. *test2 code
+. *item7: returns by subsample
+. gen s_all   = 1
+
+. gen s_tw    = twnhome
+
+. gen s_sf    = sgfam
+
+. gen s_22182 = (zipcode == 22182)     // string zip: (zipcode == "22182")
+
+. gen s_22152 = (zipcode == 22152)     // string zip: (zipcode == "22152")
+
+. 
+. capture program drop hedreturns
+
+. program define hedreturns
+  1.     args sample label id
+  2.     preserve
+  3.         quietly keep if `sample'==1
+  4.         quietly reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
+  5.         by yy, sort: keep if _n==1
+  6.         keep yy
+  7.         gen coef = 0
+  8.         forvalues i = 1/`=_N' {
+  9.             local y = yy[`i']
+ 10.             if `y' != 2000 {
+ 11.                 replace coef = _b[`y'.yy] in `i'
+ 12.             }
+ 13.         }
+ 14.         sort yy
+ 15.         gen index   = 100*exp(coef)
+ 16.         gen apprate = 100*(index - index[_n-1])/index[_n-1] if yy == yy[_n-1]
+>  + 1
+ 17.         gen sid = `id'
+ 18.         quietly sum apprate
+ 19.         matrix R = nullmat(R) \ (r(mean), r(sd))
+ 20.         save "$out/data/ret_`sample'.dta", replace
+ 21.     restore
+ 22. end
+
+. 
+. matrix drop _all
+
+. hedreturns s_all   "All homes"   1
+(733,960 observations deleted)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 missing value generated)
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_all.dt
+    > a saved
+
+. hedreturns s_tw    "Townhomes"   2
+(269,867 observations deleted)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 missing value generated)
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_tw.dta
+    saved
+
+. hedreturns s_sf    "Detached"    3
+(464,033 observations deleted)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 missing value generated)
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_sf.dta
+    saved
+
+. hedreturns s_22182 "Zip 22182"   4
+(19,897 observations deleted)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 missing value generated)
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_22182.
+    > dta saved
+
+. hedreturns s_22152 "Zip 22152"   5
+(23,970 observations deleted)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 missing value generated)
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_22152.
+    > dta saved
+
+. 
+. matrix colnames R = AvgReturn SdReturn
+
+. matrix rownames R = All Townhomes Detached Zip22182 Zip22152
+
+. matrix list R, format(%9.3f)
+
+R[5,2]
+           AvgReturn   SdReturn
+      All      6.452      7.204
+Townhomes      5.952      7.575
+ Detached      6.470      6.977
+ Zip22182      7.097      8.320
+ Zip22152      6.316      7.269
+
+. 
+. putexcel set "$out/tables/returns_table.xlsx", replace
+note: file will be replaced when the first putexcel command is issued.
+
+. putexcel A1 = matrix(R), names
+file /Users/g21860132/Desktop/stataData/part2/9-analysis/output/tables/returns_tab
+> le.xlsx saved
+
+. *end test2code
+. 
+. *test3code
+. preserve
+
+.     clear
+
+.     foreach s in s_all s_tw s_sf s_22182 s_22152 {
+  2.         append using "$out/data/ret_`s'.dta"
+  3.     }
+
+.     tw (connected index yy if sid==1) (connected index yy if sid==2) ///
+>        (connected index yy if sid==3) (connected index yy if sid==4) ///
+>        (connected index yy if sid==5), xtitle(Year) ytitle("Hedonic index (2000 
+> = 100)") ///
+>        title("Hedonic Price Index by Subsample") ///
+>        legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zi
+> p 22152"))
+
+.            graph export "$out/figures/fig4_index_by_subsample.png", width(2000) 
+> replace
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/figures/fig4_inde
+    > x_by_subsample.png saved as PNG format
+
+.     tw (connected apprate yy if sid==1) (connected apprate yy if sid==2) ///
+>        (connected apprate yy if sid==3) (connected apprate yy if sid==4) ///
+>        (connected apprate yy if sid==5), xtitle(Year) ytitle("Annual appreciatio
+> n (%)") ///
+>        title("Annual Appreciation Rate by Subsample") ///
+>        legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zi
+> p 22152"))
+
+.            graph export "$out/figures/fig5_appreciation_by_subsample.png", width
+> (2000) replace
+file
+    /Users/g21860132/Desktop/stataData/part2/9-analysis/output/figures/fig5_appr
+    > eciation_by_subsample.png saved as PNG format
+
+. restore
+
+. *end test3 code
+. 
+. log close
+      name:  <unnamed>
+       log:  /Users/g21860132/Desktop/stataData/part2/9-analysis/output/analysis_l
+> og.txt
+  log type:  text
+ closed on:  29 Nov 2026, 20:00:05
+----------------------------------------------------------------------------------

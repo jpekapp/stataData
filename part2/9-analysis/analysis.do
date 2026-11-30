@@ -7,6 +7,9 @@ capture mkdir "$out/figures"
 capture mkdir "$out/tables"
 capture mkdir "$out/data"
 
+capture log close
+log using "$out/analysis_log.txt", text replace
+
 merge m:1 parcelidentifier using "$path/1-dwellingData/dwellingData.dta"
 tab _merge
 drop if _merge==2
@@ -200,3 +203,5 @@ preserve
 	   graph export "$out/figures/fig5_appreciation_by_subsample.png", width(2000) replace
 restore
 *end test3 code
+
+log close
