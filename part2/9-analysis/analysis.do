@@ -85,6 +85,7 @@ label var medianp "Median"
 by yy, sort: gen order = _n
 tw (scat meanp yy if order==1) (scat medianp yy if order==1, msymbol(Oh)), ///
 	xtitle(Year) ytitle(USD $) title(Fairfax County: Mean and Median Home Sale Prices)
+	graph export "$out/figures/fig1_mean_median_price.png", width(2000) replace	
 	
 *item4
 sum price if yy==2000, detail
@@ -94,6 +95,7 @@ gen meanpindex = 100*meanp/$meany2000
 gen medianpindex = 100*medianp/$mediany2000
 tw (scat meanpindex yy if order==1) (scat medianpindex yy if order==1, msymbol(Oh)), ///
 	xtitle(Year) ytitle(Index) title("Fairfax County: Mean and Median Home Sale Prices" "(Index Year 2000 = 100)")
+	graph export "$out/figures/fig2_mean_median_index.png", width(2000) replace
 	
 *item5,6
 gen lprice = log(price)
@@ -119,6 +121,7 @@ preserve
     tw (connected hedindex yy) (connected meanpindex yy) (connected medianpindex yy), ///
         xtitle(Year) ytitle("Index (2000 = 100)") ///
         title("Fairfax County Home Price Indexes" "(2000 = 100)")
+		graph export "$out/figures/fig3_index_comparison.png", width(2000) replace
 		
 save "$out/data/index_series.dta", replace
 export delimited using "$out/data/index_series.csv", replace
@@ -188,10 +191,12 @@ preserve
        (connected index yy if sid==5), xtitle(Year) ytitle("Hedonic index (2000 = 100)") ///
        title("Hedonic Price Index by Subsample") ///
        legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zip 22152"))
+	   graph export "$out/figures/fig4_index_by_subsample.png", width(2000) replace
     tw (connected apprate yy if sid==1) (connected apprate yy if sid==2) ///
        (connected apprate yy if sid==3) (connected apprate yy if sid==4) ///
        (connected apprate yy if sid==5), xtitle(Year) ytitle("Annual appreciation (%)") ///
        title("Annual Appreciation Rate by Subsample") ///
        legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zip 22152"))
+	   graph export "$out/figures/fig5_appreciation_by_subsample.png", width(2000) replace
 restore
 *end test3 code
