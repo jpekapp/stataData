@@ -3,7 +3,7 @@
        log:  /Users/g21860132/Desktop/stataData/part2/9-analysis/output/analysis_l
 > og.txt
   log type:  text
- opened on:   9 Dec 2026, 00:13:29
+ opened on:   9 Dec 2026, 00:53:09
 
 . 
 . merge m:1 parcelidentifier using "$path/1-dwellingData/dwellingData.dta"
@@ -331,6 +331,10 @@ Whsle,wrhsing & stg (not in IP/in con.. |      1,779        0.18      100.00
 . count
   780,343
 
+. *drop sales recorded before the structure existed (lot-only / teardown-rebuild)
+. drop if yearbuilt > yy
+(32,889 observations deleted)
+
 . 
 . *trim outliers, top 1% and bottom 1%
 . levelsof yy, local(years)
@@ -346,126 +350,126 @@ Whsle,wrhsing & stg (not in IP/in con.. |      1,779        0.18      100.00
   5.     drop if price < `p1'  & yy==`y'
   6.     drop if price > `p99' & yy==`y'
   7. }
-(26 observations deleted)
-(22 observations deleted)
-(29 observations deleted)
-(29 observations deleted)
-(30 observations deleted)
-(30 observations deleted)
+(21 observations deleted)
+(21 observations deleted)
+(23 observations deleted)
 (25 observations deleted)
 (27 observations deleted)
-(39 observations deleted)
+(27 observations deleted)
+(25 observations deleted)
+(25 observations deleted)
+(37 observations deleted)
+(37 observations deleted)
+(41 observations deleted)
+(41 observations deleted)
 (38 observations deleted)
-(45 observations deleted)
-(45 observations deleted)
-(45 observations deleted)
-(45 observations deleted)
-(39 observations deleted)
-(39 observations deleted)
-(45 observations deleted)
-(45 observations deleted)
-(53 observations deleted)
+(41 observations deleted)
+(34 observations deleted)
+(36 observations deleted)
+(41 observations deleted)
+(40 observations deleted)
+(49 observations deleted)
+(51 observations deleted)
+(68 observations deleted)
+(66 observations deleted)
+(84 observations deleted)
+(84 observations deleted)
+(87 observations deleted)
+(83 observations deleted)
+(68 observations deleted)
+(68 observations deleted)
 (57 observations deleted)
-(72 observations deleted)
-(73 observations deleted)
-(89 observations deleted)
-(90 observations deleted)
-(91 observations deleted)
-(91 observations deleted)
-(72 observations deleted)
-(72 observations deleted)
-(61 observations deleted)
-(61 observations deleted)
-(54 observations deleted)
-(54 observations deleted)
-(96 observations deleted)
+(57 observations deleted)
+(50 observations deleted)
+(50 observations deleted)
 (92 observations deleted)
-(112 observations deleted)
-(114 observations deleted)
-(141 observations deleted)
-(135 observations deleted)
-(174 observations deleted)
-(174 observations deleted)
-(162 observations deleted)
-(168 observations deleted)
-(172 observations deleted)
-(173 observations deleted)
-(148 observations deleted)
-(147 observations deleted)
-(118 observations deleted)
-(119 observations deleted)
-(121 observations deleted)
+(92 observations deleted)
+(101 observations deleted)
+(107 observations deleted)
+(134 observations deleted)
 (129 observations deleted)
-(154 observations deleted)
-(153 observations deleted)
-(160 observations deleted)
-(166 observations deleted)
-(170 observations deleted)
-(171 observations deleted)
-(144 observations deleted)
-(144 observations deleted)
-(152 observations deleted)
-(152 observations deleted)
-(162 observations deleted)
-(162 observations deleted)
-(204 observations deleted)
-(205 observations deleted)
-(221 observations deleted)
-(223 observations deleted)
-(216 observations deleted)
-(218 observations deleted)
-(212 observations deleted)
-(212 observations deleted)
-(219 observations deleted)
-(218 observations deleted)
-(232 observations deleted)
-(233 observations deleted)
-(270 observations deleted)
-(238 observations deleted)
-(229 observations deleted)
-(237 observations deleted)
+(167 observations deleted)
+(167 observations deleted)
+(163 observations deleted)
+(163 observations deleted)
 (159 observations deleted)
-(160 observations deleted)
+(167 observations deleted)
 (142 observations deleted)
-(136 observations deleted)
+(142 observations deleted)
+(116 observations deleted)
+(113 observations deleted)
+(125 observations deleted)
+(125 observations deleted)
+(145 observations deleted)
+(148 observations deleted)
+(156 observations deleted)
+(161 observations deleted)
 (165 observations deleted)
-(171 observations deleted)
-(163 observations deleted)
-(163 observations deleted)
-(132 observations deleted)
+(165 observations deleted)
+(137 observations deleted)
+(138 observations deleted)
+(147 observations deleted)
+(147 observations deleted)
+(156 observations deleted)
+(156 observations deleted)
+(195 observations deleted)
+(197 observations deleted)
+(214 observations deleted)
+(214 observations deleted)
+(210 observations deleted)
+(209 observations deleted)
+(202 observations deleted)
+(205 observations deleted)
+(212 observations deleted)
+(212 observations deleted)
+(225 observations deleted)
+(226 observations deleted)
+(249 observations deleted)
+(257 observations deleted)
+(223 observations deleted)
+(224 observations deleted)
+(155 observations deleted)
+(155 observations deleted)
 (141 observations deleted)
-(126 observations deleted)
-(125 observations deleted)
-(130 observations deleted)
-(133 observations deleted)
 (140 observations deleted)
-(142 observations deleted)
-(125 observations deleted)
+(167 observations deleted)
+(167 observations deleted)
+(158 observations deleted)
+(156 observations deleted)
+(122 observations deleted)
+(136 observations deleted)
+(121 observations deleted)
+(121 observations deleted)
+(127 observations deleted)
+(127 observations deleted)
+(138 observations deleted)
+(137 observations deleted)
+(121 observations deleted)
+(121 observations deleted)
 (128 observations deleted)
+(134 observations deleted)
+(139 observations deleted)
+(140 observations deleted)
+(133 observations deleted)
+(142 observations deleted)
 (136 observations deleted)
 (139 observations deleted)
-(146 observations deleted)
-(144 observations deleted)
+(140 observations deleted)
 (142 observations deleted)
+(147 observations deleted)
 (149 observations deleted)
-(145 observations deleted)
-(145 observations deleted)
-(146 observations deleted)
-(150 observations deleted)
-(156 observations deleted)
-(156 observations deleted)
-(177 observations deleted)
-(174 observations deleted)
-(134 observations deleted)
-(134 observations deleted)
-(103 observations deleted)
-(103 observations deleted)
-(105 observations deleted)
-(105 observations deleted)
+(169 observations deleted)
+(169 observations deleted)
+(126 observations deleted)
+(127 observations deleted)
+(99 observations deleted)
+(99 observations deleted)
 (101 observations deleted)
-(103 observations deleted)
+(101 observations deleted)
+(101 observations deleted)
+(102 observations deleted)
 (87 observations deleted)
-(84 observations deleted)
+(90 observations deleted)
 
 . 
 . quietly sum abovegradelivingareatotalsqft if abovegradelivingareatotalsqft>0, de
@@ -476,10 +480,10 @@ Whsle,wrhsing & stg (not in IP/in con.. |      1,779        0.18      100.00
 . local hi = r(p99)
 
 . drop if abovegradelivingareatotalsqft > `hi'
-(7,817 observations deleted)
+(7,312 observations deleted)
 
 . drop if abovegradelivingareatotalsqft < `lo'
-(7,128 observations deleted)
+(7,012 observations deleted)
 
 . gen x1 = log(abovegradelivingareatotalsqft)
 
@@ -489,10 +493,10 @@ Whsle,wrhsing & stg (not in IP/in con.. |      1,779        0.18      100.00
 . local hi2 = r(p99)
 
 . drop if landsizeinsquarefeet > `hi2'
-(6,063 observations deleted)
+(7,516 observations deleted)
 
 . drop if landsizeinsquarefeet == 0
-(9,965 observations deleted)
+(9,837 observations deleted)
 
 . gen x2 = log(landsizeinsquarefeet)
 
@@ -500,10 +504,10 @@ Whsle,wrhsing & stg (not in IP/in con.. |      1,779        0.18      100.00
 . *item2
 . 
 . gen x3 = bedroomcount
-(7,805 missing values generated)
+(7,678 missing values generated)
 
 . gen x4 = fullbathcount
-(51 missing values generated)
+(36 missing values generated)
 
 . 
 . gen age = max(0, yy - yearbuilt)
@@ -523,67 +527,67 @@ Whsle,wrhsing & stg (not in IP/in con.. |      1,779        0.18      100.00
         |      Mean     Median
 --------+---------------------
 yy      |                     
-  1967  |   32484.9      31615
-  1968  |  34385.42    33737.5
-  1969  |  38337.37      37895
-  1970  |   40165.5      39750
-  1971  |  43078.64      42500
-  1972  |     46315      45770
-  1973  |  54482.28      53000
-  1974  |  61603.61      60000
-  1975  |  66082.02      64600
-  1976  |  69463.98      68000
-  1977  |  75245.17      72454
-  1978  |  83439.45      79500
-  1979  |   94642.3      89000
-  1980  |  105848.3      99295
-  1981  |  116429.4     110500
-  1982  |  117074.3     112685
-  1983  |  120044.2     113525
-  1984  |  125493.6     118825
-  1985  |  132013.6     123000
-  1986  |  145154.3     134000
-  1987  |  169829.7     153000
-  1988  |  198842.3     177000
-  1989  |  222851.7     195550
-  1990  |  222018.2     192000
-  1991  |    214287     190000
-  1992  |  214317.3     190000
-  1993  |  218668.4     194200
-  1994  |  225039.4     198500
-  1995  |  224542.1     195000
-  1996  |  227229.4     199500
-  1997  |  232479.1   201542.5
-  1998  |  237387.9     206000
-  1999  |  249657.8     215000
-  2000  |  276407.2     235000
-  2001  |  313464.2     269500
-  2002  |  357820.9     315000
-  2003  |  397874.8     354077
-  2004  |  499926.8     432000
-  2005  |  592778.4     538888
-  2006  |  596280.4     530000
-  2007  |  567927.9     500000
-  2008  |  444357.4     390000
-  2009  |  435884.4     385000
-  2010  |    477776     425000
-  2011  |  496280.9     439425
-  2012  |  515477.5     460000
-  2013  |  559865.3     500000
-  2014  |  581229.7     515000
-  2015  |    584271     525000
-  2016  |  592068.2     530000
-  2017  |  614875.8     550000
-  2018  |  630845.1     571000
-  2019  |    663198     595000
-  2020  |    711638     640000
-  2021  |  780243.3     695000
-  2022  |  845585.1     749900
-  2023  |  884050.2     770000
-  2024  |  945967.3     825000
-  2025  |  957408.5     830000
-  2026  |  985142.3     850000
-  Total |  390134.1   306260.5
+  1967  |  33120.38      32000
+  1968  |  34926.52      33950
+  1969  |  39073.86      38370
+  1970  |  40938.49      40000
+  1971  |   43749.1      42950
+  1972  |  47176.59      46070
+  1973  |  55299.06      53900
+  1974  |  62484.63      60500
+  1975  |  67231.04      65000
+  1976  |  71136.41      69000
+  1977  |  76217.56      73000
+  1978  |  84202.85      80000
+  1979  |   95542.4      89900
+  1980  |  107213.7     100000
+  1981  |  117721.2     112000
+  1982  |  118755.4     114000
+  1983  |  120976.5   114587.5
+  1984  |  126518.5     119775
+  1985  |  132556.8     123787
+  1986  |  145494.7     134500
+  1987  |  169406.7     153285
+  1988  |  198350.4     176900
+  1989  |  221771.5   195000.5
+  1990  |  221040.3     192000
+  1991  |  213769.2     190000
+  1992  |    214243     190000
+  1993  |  218502.4     195000
+  1994  |  224773.6     199000
+  1995  |  224219.8     196000
+  1996  |  226654.3     199900
+  1997  |  231794.2     202000
+  1998  |  236166.6     206500
+  1999  |  247960.1     215000
+  2000  |  273017.5     234900
+  2001  |  310207.6     267900
+  2002  |    354363     315000
+  2003  |  392427.3     351000
+  2004  |  478033.5     429670
+  2005  |  579051.1     532000
+  2006  |  582995.2     527000
+  2007  |  554084.3     495500
+  2008  |  436028.2     387000
+  2009  |  426313.2     381500
+  2010  |  469320.5     420000
+  2011  |  488464.3     435000
+  2012  |  506656.1     455000
+  2013  |  551136.9     497000
+  2014  |  567527.7     509000
+  2015  |  573459.9     520000
+  2016  |    578867     525000
+  2017  |  599340.6     544900
+  2018  |    612090     564040
+  2019  |  640027.7     588000
+  2020  |  687862.7     630245
+  2021  |  752212.7     684888
+  2022  |  821944.5     735000
+  2023  |  858908.9     760000
+  2024  |  917271.5     810000
+  2025  |  930814.8     820000
+  2026  |  949762.9     845000
+  Total |  382415.3     305000
 ------------------------------
 
 . egen meanp = mean(price), by(yy)
@@ -613,17 +617,17 @@ file
                          Sale Price
 -------------------------------------------------------------
       Percentiles      Smallest
- 1%       102000          89000
- 5%       123000          89000
-10%       140000          89000       Obs              20,547
-25%       175000          89400       Sum of wgt.      20,547
+ 1%       104486          92500
+ 5%       124000          92500
+10%       140500          92500       Obs              19,721
+25%       174990          93000       Sum of wgt.      19,721
 
-50%       235000                      Mean           276407.2
-                        Largest       Std. dev.      146633.1
-75%       330740         980000
-90%       470000         982996       Variance       2.15e+10
-95%       587000         985000       Skewness       1.671946
-99%       808117         989000       Kurtosis       6.200084
+50%       234900                      Mean           273017.5
+                        Largest       Std. dev.        140232
+75%       329000         975000
+90%       460000         980000       Variance       1.97e+10
+95%       565573         982996       Skewness       1.623666
+99%       770000         985000       Kurtosis       6.089516
 
 . global meany2000 = r(mean)
 
@@ -650,85 +654,85 @@ file
 
 . reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
 
-Linear regression                               Number of obs     =    726,213
-                                                F(66, 726146)     >   99999.00
+Linear regression                               Number of obs     =    693,348
+                                                F(66, 693281)     >   99999.00
                                                 Prob > F          =     0.0000
-                                                R-squared         =     0.8980
-                                                Root MSE          =     .26598
+                                                R-squared         =     0.9282
+                                                Root MSE          =     .21695
 
 ------------------------------------------------------------------------------
              |               Robust
       lprice | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
 -------------+----------------------------------------------------------------
           yy |
-       1967  |  -2.217667   .0070104  -316.34   0.000    -2.231407   -2.203927
-       1968  |  -2.159833   .0070463  -306.52   0.000    -2.173643   -2.146023
-       1969  |  -2.053233   .0066991  -306.49   0.000    -2.066363   -2.040103
-       1970  |  -1.998014   .0070487  -283.46   0.000    -2.011829   -1.984199
-       1971  |   -1.90991   .0053983  -353.80   0.000     -1.92049    -1.89933
-       1972  |   -1.82435   .0055864  -326.57   0.000    -1.835299   -1.813401
-       1973  |  -1.641091   .0051724  -317.28   0.000    -1.651228   -1.630953
-       1974  |  -1.518873   .0053833  -282.14   0.000    -1.529425   -1.508322
-       1975  |  -1.457135   .0051382  -283.59   0.000    -1.467206   -1.447065
-       1976  |  -1.418577   .0051733  -274.21   0.000    -1.428717   -1.408438
-       1977  |  -1.327465   .0041621  -318.94   0.000    -1.335623   -1.319308
-       1978  |  -1.218035   .0036912  -329.98   0.000    -1.225269     -1.2108
-       1979  |  -1.091143   .0037146  -293.75   0.000    -1.098423   -1.083862
-       1980  |  -.9868554   .0044744  -220.55   0.000    -.9956251   -.9780857
-       1981  |  -.8836006   .0044928  -196.67   0.000    -.8924064   -.8747948
-       1982  |  -.8775425   .0049733  -176.45   0.000      -.88729   -.8677951
-       1983  |  -.8435011   .0037739  -223.51   0.000    -.8508978   -.8361045
-       1984  |  -.7964295   .0035552  -224.02   0.000    -.8033976   -.7894614
-       1985  |  -.7273942   .0031807  -228.69   0.000    -.7336282   -.7211601
-       1986  |  -.6209336   .0028693  -216.41   0.000    -.6265574   -.6153099
-       1987  |  -.4736645   .0027823  -170.24   0.000    -.4791178   -.4682112
-       1988  |  -.3138797   .0027521  -114.05   0.000    -.3192737   -.3084858
-       1989  |   -.196706   .0028318   -69.46   0.000    -.2022562   -.1911557
-       1990  |  -.1965148   .0029941   -65.63   0.000    -.2023833   -.1906464
-       1991  |  -.2369161   .0029638   -79.94   0.000     -.242725   -.2311072
-       1992  |   -.249721   .0029575   -84.44   0.000    -.2555176   -.2439244
-       1993  |  -.2372467   .0029109   -81.50   0.000    -.2429519   -.2315414
-       1994  |  -.2161199   .0028604   -75.56   0.000    -.2217263   -.2105136
-       1995  |  -.2228125   .0030488   -73.08   0.000    -.2287881   -.2168368
-       1996  |  -.2128533   .0029367   -72.48   0.000    -.2186092   -.2070974
-       1997  |  -.2022886   .0029662   -68.20   0.000    -.2081022    -.196475
-       1998  |  -.1726751   .0028196   -61.24   0.000    -.1782014   -.1671487
-       1999  |  -.1081474   .0027971   -38.66   0.000    -.1136297   -.1026651
-       2001  |   .1444846   .0027913    51.76   0.000     .1390137    .1499554
-       2002  |   .2853897   .0026801   106.48   0.000     .2801368    .2906426
-       2003  |   .4132088   .0025446   162.39   0.000     .4082215    .4181962
-       2004  |   .6223474   .0026213   237.42   0.000     .6172098    .6274851
-       2005  |   .8244106   .0025227   326.79   0.000     .8194661    .8293551
-       2006  |   .8315628    .002654   313.33   0.000     .8263612    .8367645
-       2007  |   .7679455   .0028486   269.59   0.000     .7623623    .7735286
-       2008  |   .5490273   .0030931   177.50   0.000      .542965    .5550897
-       2009  |   .5028977   .0033443   150.38   0.000     .4963431    .5094524
-       2010  |   .5837164   .0033054   176.59   0.000     .5772379     .590195
-       2011  |   .6185744   .0033262   185.97   0.000     .6120552    .6250935
-       2012  |   .6601573   .0032507   203.08   0.000     .6537861    .6665286
-       2013  |   .7496191   .0030702   244.16   0.000     .7436015    .7556366
-       2014  |   .7868719   .0031645   248.66   0.000     .7806697    .7930741
-       2015  |   .8009328    .002998   267.15   0.000     .7950567    .8068089
-       2016  |   .8156024   .0029952   272.31   0.000      .809732    .8214728
-       2017  |    .845349   .0029665   284.97   0.000     .8395348    .8511633
-       2018  |   .8837091   .0029429   300.29   0.000     .8779411     .889477
-       2019  |   .9259266   .0030223   306.37   0.000      .920003    .9318501
-       2020  |   .9949216   .0029179   340.97   0.000     .9892025    1.000641
-       2021  |   1.096835   .0029659   369.82   0.000     1.091022    1.102648
-       2022  |   1.173134   .0031553   371.80   0.000      1.16695    1.179318
-       2023  |    1.21156   .0035565   340.66   0.000     1.204589     1.21853
-       2024  |   1.276018   .0033773   377.82   0.000     1.269399    1.282638
-       2025  |   1.305465   .0032354   403.50   0.000     1.299124    1.311807
-       2026  |   1.334602   .0032912   405.50   0.000     1.328151    1.341052
+       1967  |  -2.187889   .0050731  -431.27   0.000    -2.197832   -2.177946
+       1968  |  -2.133712   .0051729  -412.48   0.000     -2.14385   -2.123573
+       1969  |  -2.031018   .0048793  -416.25   0.000    -2.040581   -2.021454
+       1970  |  -1.968231    .004788  -411.08   0.000    -1.977616   -1.958847
+       1971  |  -1.894824   .0037796  -501.33   0.000    -1.902232   -1.887416
+       1972  |   -1.79153    .003699  -484.33   0.000     -1.79878    -1.78428
+       1973  |  -1.615856   .0037051  -436.12   0.000    -1.623118   -1.608594
+       1974  |  -1.495393   .0037868  -394.89   0.000    -1.502815   -1.487971
+       1975  |  -1.428967   .0034832  -410.24   0.000    -1.435794    -1.42214
+       1976  |  -1.379014   .0034112  -404.26   0.000    -1.385699   -1.372328
+       1977  |  -1.306106   .0029787  -438.47   0.000    -1.311944   -1.300267
+       1978  |  -1.207737   .0028017  -431.07   0.000    -1.213228   -1.202246
+       1979  |  -1.083719   .0028496  -380.30   0.000    -1.089304   -1.078134
+       1980  |  -.9700354   .0033474  -289.79   0.000    -.9765961   -.9634746
+       1981  |  -.8731461    .003396  -257.11   0.000    -.8798021   -.8664901
+       1982  |  -.8585447   .0037223  -230.65   0.000    -.8658404   -.8512491
+       1983  |  -.8335334   .0029779  -279.91   0.000    -.8393699   -.8276969
+       1984  |   -.784678   .0027844  -281.81   0.000    -.7901353   -.7792207
+       1985  |  -.7196515   .0025027  -287.56   0.000    -.7245566   -.7147464
+       1986  |  -.6184052   .0023447  -263.74   0.000    -.6230008   -.6138097
+       1987  |  -.4813924   .0023698  -203.14   0.000    -.4860371   -.4767477
+       1988  |  -.3250825   .0023694  -137.20   0.000    -.3297264   -.3204386
+       1989  |  -.2060438   .0024186   -85.19   0.000    -.2107841   -.2013035
+       1990  |  -.2052315   .0025695   -79.87   0.000    -.2102676   -.2001954
+       1991  |    -.24194   .0025455   -95.05   0.000     -.246929    -.236951
+       1992  |   -.251592   .0025051  -100.43   0.000    -.2565018   -.2466821
+       1993  |   -.239237   .0024432   -97.92   0.000    -.2440257   -.2344483
+       1994  |  -.2205211    .002405   -91.69   0.000    -.2252348   -.2158075
+       1995  |  -.2222855   .0025219   -88.14   0.000    -.2272283   -.2173427
+       1996  |  -.2185455   .0024878   -87.85   0.000    -.2234216   -.2136695
+       1997  |  -.2065219   .0025021   -82.54   0.000    -.2114259    -.201618
+       1998  |  -.1747024   .0023883   -73.15   0.000    -.1793835   -.1700214
+       1999  |  -.1073594    .002358   -45.53   0.000    -.1119809   -.1027379
+       2001  |   .1439021   .0023755    60.58   0.000     .1392462    .1485579
+       2002  |    .286316   .0022747   125.87   0.000     .2818576    .2907744
+       2003  |   .4144793   .0021523   192.57   0.000     .4102609    .4186977
+       2004  |   .6136697   .0021518   285.19   0.000     .6094523    .6178871
+       2005  |   .8275247   .0021034   393.43   0.000     .8234022    .8316472
+       2006  |   .8354241   .0022576   370.05   0.000     .8309993    .8398489
+       2007  |   .7699518   .0024361   316.06   0.000     .7651772    .7747264
+       2008  |   .5566667    .002772   200.82   0.000     .5512337    .5620997
+       2009  |   .5090853   .0030046   169.43   0.000     .5031963    .5149742
+       2010  |   .5929795   .0029304   202.35   0.000      .587236     .598723
+       2011  |   .6295744   .0029043   216.77   0.000      .623882    .6352668
+       2012  |   .6740286   .0028392   237.40   0.000     .6684639    .6795933
+       2013  |   .7656141   .0026347   290.59   0.000     .7604501    .7707781
+       2014  |   .8014305   .0027248   294.13   0.000       .79609     .806771
+       2015  |   .8135452   .0026233   310.12   0.000     .8084035    .8186868
+       2016  |   .8273607   .0025679   322.20   0.000     .8223278    .8323937
+       2017  |   .8600033    .002531   339.79   0.000     .8550427    .8649639
+       2018  |   .8927164   .0025169   354.69   0.000     .8877834    .8976495
+       2019  |   .9326403   .0025622   364.00   0.000     .9276184    .9376621
+       2020  |   .9990443   .0024599   406.13   0.000     .9942229    1.003866
+       2021  |   1.101387   .0024877   442.74   0.000     1.096512    1.106263
+       2022  |   1.181692   .0027596   428.21   0.000     1.176283      1.1871
+       2023  |    1.21698   .0031318   388.58   0.000     1.210842    1.223118
+       2024  |   1.284267   .0029507   435.23   0.000     1.278484     1.29005
+       2025  |   1.307285   .0029061   449.85   0.000     1.301589    1.312981
+       2026  |   1.332299   .0029817   446.83   0.000     1.326455    1.338143
              |
-          x1 |   .4134413   .0015643   264.29   0.000     .4103753    .4165074
-          x2 |   .1085731   .0010215   106.28   0.000     .1065709    .1105753
-          x3 |  -.0013372   .0006232    -2.15   0.032    -.0025586   -.0001157
-          x4 |   .0274864   .0006015    45.70   0.000     .0263075    .0286653
-          x5 |  -.0041942   .0000509   -82.44   0.000    -.0042939   -.0040945
-          x6 |   .0000104   4.59e-07    22.68   0.000     9.52e-06    .0000113
-          x7 |   .0375661   .0018531    20.27   0.000     .0339341     .041198
-       _cons |   8.350658   .0113768   734.01   0.000      8.32836    8.372957
+          x1 |   .4375856   .0013812   316.81   0.000     .4348784    .4402927
+          x2 |   .1490684   .0007561   197.14   0.000     .1475864    .1505504
+          x3 |   .0041228   .0005262     7.83   0.000     .0030915    .0051542
+          x4 |   .0623739    .000482   129.42   0.000     .0614293    .0633185
+          x5 |  -.0058831   .0000628   -93.62   0.000    -.0060063     -.00576
+          x6 |   .0000187   8.77e-07    21.30   0.000      .000017    .0000204
+          x7 |  -.0271576    .001431   -18.98   0.000    -.0299623   -.0243528
+       _cons |   7.791319   .0095739   813.81   0.000     7.772555    7.810084
 ------------------------------------------------------------------------------
 
 . etable, keep(x1 x2 x3 x4 x5 x6 x7) export("$out/tables/regression.xlsx", replace
@@ -737,21 +741,21 @@ Linear regression                               Number of obs     =    726,213
 ------------------------------
                         lprice
 ------------------------------
-x1                       0.413
-                       (0.002)
-x2                       0.109
+x1                       0.438
                        (0.001)
-x3                      -0.001
+x2                       0.149
                        (0.001)
-x4                       0.027
+x3                       0.004
                        (0.001)
-x5                      -0.004
+x4                       0.062
+                       (0.000)
+x5                      -0.006
                        (0.000)
 x6                       0.000
                        (0.000)
-x7                       0.038
-                       (0.002)
-Number of observations  726213
+x7                      -0.027
+                       (0.001)
+Number of observations  693348
 ------------------------------
 (collection ETable exported to file
  /Users/g21860132/Desktop/stataData/part2/9-analysis/output/tables/regression.xl
@@ -766,7 +770,7 @@ Number of observations  726213
 . preserve
 
 .     keep if order==1
-(733,960 observations deleted)
+(700,966 observations deleted)
 
 .     keep yy meanp medianp meanpindex medianpindex
 
@@ -880,10 +884,10 @@ zipcode         int     %8.0g                 ZIP Code
 
    ZIP Code |      Freq.     Percent        Cum.
 ------------+-----------------------------------
-      22152 |     24,030       54.63       54.63
-      22182 |     19,957       45.37      100.00
+      22152 |     23,902       55.95       55.95
+      22182 |     18,819       44.05      100.00
 ------------+-----------------------------------
-      Total |     43,987      100.00
+      Total |     42,721      100.00
 
 . *end test1 code
 . 
@@ -907,31 +911,34 @@ zipcode         int     %8.0g                 ZIP Code
   2.     preserve
   3.         quietly keep if `sample'==1
   4.         quietly reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
-  5.         by yy, sort: keep if _n==1
-  6.         keep yy
-  7.         gen coef = 0
-  8.         forvalues i = 1/`=_N' {
-  9.             local y = yy[`i']
- 10.             if `y' != 2000 {
- 11.                 replace coef = _b[`y'.yy] in `i'
- 12.             }
- 13.         }
- 14.         sort yy
- 15.         gen index   = 100*exp(coef)
- 16.         gen apprate = 100*(index - index[_n-1])/index[_n-1] if yy == yy[_n-1]
+  5.                 gen byte used = e(sample)
+  6.                 egen nyr = total(used), by(yy)
+  7.         by yy, sort: keep if _n==1
+  8.         keep yy nyr
+  9.         gen coef = 0
+ 10.         forvalues i = 1/`=_N' {
+ 11.             local y = yy[`i']
+ 12.             if `y' != 2000 {
+ 13.                 replace coef = _b[`y'.yy] in `i'
+ 14.             }
+ 15.         }
+ 16.         sort yy
+ 17.         gen index   = 100*exp(coef)
+ 18.                 replace index = . if nyr < 20
+ 19.         gen apprate = 100*(index - index[_n-1])/index[_n-1] if yy == yy[_n-1]
 >  + 1
- 17.         gen sid = `id'
- 18.         quietly sum apprate
- 19.         matrix R = nullmat(R) \ (r(mean), r(sd))
- 20.         save "$out/data/ret_`sample'.dta", replace
- 21.     restore
- 22. end
+ 20.         gen sid = `id'
+ 21.         quietly sum apprate
+ 22.         matrix R = nullmat(R) \ (r(mean), r(sd))
+ 23.         save "$out/data/ret_`sample'.dta", replace
+ 24.     restore
+ 25. end
 
 . 
 . matrix drop _all
 
 . hedreturns s_all   "All homes"   1
-(733,960 observations deleted)
+(700,966 observations deleted)
 (1 real change made)
 (1 real change made)
 (1 real change made)
@@ -991,13 +998,14 @@ zipcode         int     %8.0g                 ZIP Code
 (1 real change made)
 (1 real change made)
 (1 real change made)
+(0 real changes made)
 (1 missing value generated)
 file
     /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_all.dt
     > a saved
 
 . hedreturns s_tw    "Townhomes"   2
-(269,867 observations deleted)
+(268,236 observations deleted)
 (1 real change made)
 (1 real change made)
 (1 real change made)
@@ -1057,13 +1065,14 @@ file
 (1 real change made)
 (1 real change made)
 (1 real change made)
+(0 real changes made)
 (1 missing value generated)
 file
     /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_tw.dta
     saved
 
 . hedreturns s_sf    "Detached"    3
-(464,033 observations deleted)
+(432,670 observations deleted)
 (1 real change made)
 (1 real change made)
 (1 real change made)
@@ -1123,13 +1132,14 @@ file
 (1 real change made)
 (1 real change made)
 (1 real change made)
+(0 real changes made)
 (1 missing value generated)
 file
     /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_sf.dta
     saved
 
 . hedreturns s_22182 "Zip 22182"   4
-(19,897 observations deleted)
+(18,759 observations deleted)
 (1 real change made)
 (1 real change made)
 (1 real change made)
@@ -1189,13 +1199,14 @@ file
 (1 real change made)
 (1 real change made)
 (1 real change made)
-(1 missing value generated)
+(2 real changes made, 2 to missing)
+(3 missing values generated)
 file
     /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_22182.
     > dta saved
 
 . hedreturns s_22152 "Zip 22152"   5
-(23,970 observations deleted)
+(23,842 observations deleted)
 (1 real change made)
 (1 real change made)
 (1 real change made)
@@ -1255,6 +1266,7 @@ file
 (1 real change made)
 (1 real change made)
 (1 real change made)
+(0 real changes made)
 (1 missing value generated)
 file
     /Users/g21860132/Desktop/stataData/part2/9-analysis/output/data/ret_s_22152.
@@ -1269,11 +1281,11 @@ file
 
 R[5,2]
            AvgReturn   SdReturn
-      All      6.452      7.204
-Townhomes      5.952      7.575
- Detached      6.470      6.977
- Zip22182      7.097      8.320
- Zip22152      6.316      7.269
+      All      6.387      7.102
+Townhomes      5.906      7.539
+ Detached      6.425      6.863
+ Zip22182      6.833      7.262
+ Zip22152      6.405      7.299
 
 . 
 . putexcel set "$out/tables/returns_table.xlsx", replace
@@ -1331,5 +1343,5 @@ file
        log:  /Users/g21860132/Desktop/stataData/part2/9-analysis/output/analysis_l
 > og.txt
   log type:  text
- closed on:   9 Dec 2026, 00:14:03
+ closed on:   9 Dec 2026, 00:53:44
 ----------------------------------------------------------------------------------

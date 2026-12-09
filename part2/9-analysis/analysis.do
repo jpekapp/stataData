@@ -44,6 +44,8 @@ gen twnhome = strtrim(landusetypedescription) == "Townhouse in ownership develop
 tab sgfam twnhome
 keep if sgfam==1 | twnhome==1
 count
+*drop sales recorded before the structure existed (lot-only / teardown-rebuild)
+drop if yearbuilt > yy
 
 *trim outliers, top 1% and bottom 1%
 levelsof yy, local(years)
@@ -149,8 +151,10 @@ program define hedreturns
     preserve
         quietly keep if `sample'==1
         quietly reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
+		gen byte used = e(sample)
+		egen nyr = total(used), by(yy)
         by yy, sort: keep if _n==1
-        keep yy
+        keep yy nyr
         gen coef = 0
         forvalues i = 1/`=_N' {
             local y = yy[`i']
@@ -160,6 +164,7 @@ program define hedreturns
         }
         sort yy
         gen index   = 100*exp(coef)
+		replace index = . if nyr < 20
         gen apprate = 100*(index - index[_n-1])/index[_n-1] if yy == yy[_n-1] + 1
         gen sid = `id'
         quietly sum apprate
