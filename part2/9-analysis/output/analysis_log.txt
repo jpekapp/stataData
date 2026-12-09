@@ -3,7 +3,7 @@
        log:  /Users/g21860132/Desktop/stataData/part2/9-analysis/output/analysis_l
 > og.txt
   log type:  text
- opened on:  29 Nov 2026, 19:59:29
+ opened on:   9 Dec 2026, 00:13:29
 
 . 
 . merge m:1 parcelidentifier using "$path/1-dwellingData/dwellingData.dta"
@@ -1331,5 +1331,5 @@ file
        log:  /Users/g21860132/Desktop/stataData/part2/9-analysis/output/analysis_l
 > og.txt
   log type:  text
- closed on:  29 Nov 2026, 20:00:05
+ closed on:   9 Dec 2026, 00:14:03
 ----------------------------------------------------------------------------------
