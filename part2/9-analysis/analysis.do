@@ -45,6 +45,9 @@ tab sgfam twnhome
 keep if sgfam==1 | twnhome==1
 count
 *drop sales recorded before the structure existed (lot-only / teardown-rebuild)
+*report how many sales the next line affects
+count if missing(yearbuilt)
+count if yearbuilt - yy == 1 & !missing(yearbuilt)
 drop if yearbuilt > yy
 
 *trim outliers, top 1% and bottom 1%
@@ -89,7 +92,8 @@ label var meanp "Mean"
 label var medianp "Median"
 by yy, sort: gen order = _n
 tw (scat meanp yy if order==1) (scat medianp yy if order==1, msymbol(Oh)), ///
-	xtitle(Year) ytitle(USD $) title(Fairfax County: Mean and Median Home Sale Prices)
+	xtitle(Year) ytitle(USD $) title(Fairfax County: Mean and Median Home Sale Prices) ///
+	xlabel(1965(10)2025)
 	graph export "$out/figures/fig1_mean_median_price.png", width(2000) replace	
 	
 *item4
@@ -98,14 +102,21 @@ global meany2000 = r(mean)
 global mediany2000 = r(p50)
 gen meanpindex = 100*meanp/$meany2000
 gen medianpindex = 100*medianp/$mediany2000
+label var meanpindex "Mean index"
+label var medianpindex "Median index"
 tw (scat meanpindex yy if order==1) (scat medianpindex yy if order==1, msymbol(Oh)), ///
-	xtitle(Year) ytitle(Index) title("Fairfax County: Mean and Median Home Sale Prices" "(Index Year 2000 = 100)")
+	xtitle(Year) ytitle(Index) title("Fairfax County: Mean and Median Home Sale Prices" "(Index Year 2000 = 100)") ///
+	xlabel(1965(10)2025)
 	graph export "$out/figures/fig2_mean_median_index.png", width(2000) replace
 	
 *item5,6
 gen lprice = log(price)
 reg lprice b2000.yy x1 x2 x3 x4 x5 x6 x7, r
 etable, keep(x1 x2 x3 x4 x5 x6 x7) export("$out/tables/regression.xlsx", replace)
+
+*home characteristics by year, regression sample only
+table yy if e(sample), statistic(mean abovegradelivingareatotalsqft landsizeinsquarefeet x3 x4 age x7)
+collect export "$out/tables/characteristics_by_year.xlsx", replace
 
 *item6: hedonic price index from the year coefficients
 label var meanpindex "Mean index"
@@ -125,7 +136,8 @@ preserve
     sort yy
     tw (connected hedindex yy) (connected meanpindex yy) (connected medianpindex yy), ///
         xtitle(Year) ytitle("Index (2000 = 100)") ///
-        title("Fairfax County Home Price Indexes" "(2000 = 100)")
+        title("Fairfax County Home Price Indexes" "(2000 = 100)") ///
+        xlabel(1965(10)2025)
 		graph export "$out/figures/fig3_index_comparison.png", width(2000) replace
 		
 save "$out/data/index_series.dta", replace
@@ -169,6 +181,8 @@ program define hedreturns
         gen sid = `id'
         quietly sum apprate
         matrix R = nullmat(R) \ (r(mean), r(sd))
+        display "`label': returns from 1970 onward"
+        sum apprate if yy >= 1970
         save "$out/data/ret_`sample'.dta", replace
     restore
 end
@@ -198,13 +212,15 @@ preserve
        (connected index yy if sid==3) (connected index yy if sid==4) ///
        (connected index yy if sid==5), xtitle(Year) ytitle("Hedonic index (2000 = 100)") ///
        title("Hedonic Price Index by Subsample") ///
-       legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zip 22152"))
+       legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zip 22152")) ///
+       xlabel(1965(10)2025)
 	   graph export "$out/figures/fig4_index_by_subsample.png", width(2000) replace
     tw (connected apprate yy if sid==1) (connected apprate yy if sid==2) ///
        (connected apprate yy if sid==3) (connected apprate yy if sid==4) ///
        (connected apprate yy if sid==5), xtitle(Year) ytitle("Annual appreciation (%)") ///
        title("Annual Appreciation Rate by Subsample") ///
-       legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zip 22152"))
+       legend(order(1 "All homes" 2 "Townhomes" 3 "Detached" 4 "Zip 22182" 5 "Zip 22152")) ///
+       xlabel(1965(10)2025)
 	   graph export "$out/figures/fig5_appreciation_by_subsample.png", width(2000) replace
 restore
 *end test3 code
