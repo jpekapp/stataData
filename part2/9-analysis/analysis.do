@@ -93,6 +93,7 @@ label var medianp "Median"
 by yy, sort: gen order = _n
 tw (scat meanp yy if order==1) (scat medianp yy if order==1, msymbol(Oh)), ///
 	xtitle(Year) ytitle(USD $) title(Fairfax County: Mean and Median Home Sale Prices) ///
+	ylabel(0(200000)1000000, format(%12.0fc)) ///
 	xlabel(1965(10)2025)
 	graph export "$out/figures/fig1_mean_median_price.png", width(2000) replace	
 	
